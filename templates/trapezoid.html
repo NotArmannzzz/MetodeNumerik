@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% block title %}Integrasi Trapezoida{% endblock %}
+
+{% block content %}
+<div class="page-container">
+  <!-- Page Header -->
+  <div class="page-header">
+    <div class="page-header-icon blue">
+      <i class="bi bi-bar-chart-steps"></i>
+    </div>
+    <div>
+      <h1 class="page-title">Integrasi Trapezoida</h1>
+      <p class="page-subtitle">Metode Integrasi Numerik dengan Pendekatan Trapesium</p>
+    </div>
+  </div>
+
+  <!-- Formula Card -->
+  <div class="formula-card blue-card mb-4">
+    <div class="formula-label">Rumus Trapezoida Komposit</div>
+    <div class="formula-display">
+      I ≈ (h/2) × [ f(x₀) + 2·∑f(xᵢ) + f(xₙ) ]
+    </div>
+    <div class="formula-sub">
+      dimana &nbsp;<strong>h = (b − a) / n</strong>, &nbsp;
+      batas integrasi [a, b], &nbsp;
+      n = jumlah interval
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- INPUT FORM -->
+    <div class="col-lg-4">
+      <div class="card-form">
+        <div class="card-form-header">
+          <i class="bi bi-pencil-square me-2"></i>Input Data
+        </div>
+        <div class="card-form-body">
+
+          <div class="mb-3">
+            <label class="form-label-custom">Fungsi f(x)</label>
+            <input type="text" class="form-control-custom" id="fungsi" placeholder="Contoh: x**2 + 2*x + 1"
+              value="x**2 + 2*x + 1">
+            <div class="form-hint">Gunakan sintaks Python: x**2, sin(x), exp(x), log(x)</div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-6">
+              <label class="form-label-custom">Batas Bawah (a)</label>
+              <input type="number" class="form-control-custom" id="batas_bawah" placeholder="0" value="0" step="any">
+            </div>
+            <div class="col-6">
+              <label class="form-label-custom">Batas Atas (b)</label>
+              <input type="number" class="form-control-custom" id="batas_atas" placeholder="4" value="4" step="any">
+            </div>
+          </div>
+
+          <div class="mb-3 mt-3">
+            <label class="form-label-custom">Jumlah Interval (n)</label>
+            <input type="number" class="form-control-custom" id="n_interval" placeholder="4" value="4" min="1"
+              max="1000">
+            <div class="form-hint">Semakin besar n, semakin akurat hasilnya (maks: 1000)</div>
+          </div>
+
+          <!-- Contoh fungsi populer -->
+          <div class="mb-3">
+            <div class="form-label-custom">Contoh Fungsi Cepat</div>
+            <div class="quick-btns">
+              <button class="quick-btn" onclick="setFungsi('x**2')">x²</button>
+              <button class="quick-btn" onclick="setFungsi('x**3 - x')">x³−x</button>
+              <button class="quick-btn" onclick="setFungsi('sin(x)')">sin(x)</button>
+              <button class="quick-btn" onclick="setFungsi('exp(x)')">eˣ</button>
+              <button class="quick-btn" onclick="setFungsi('1/(1+x**2)')">1/(1+x²)</button>
+              <button class="quick-btn" onclick="setFungsi('sqrt(x)')">√x</button>
+            </div>
+          </div>
+
+          <button class="btn-hitung" id="btnHitung" onclick="hitungTrapezoid()">
+            <i class="bi bi-calculator me-2"></i>Hitung Integral
+          </button>
+
+          <div id="errorMsg" class="error-msg d-none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HASIL -->
+    <div class="col-lg-8">
+      <div id="placeholderResult" class="result-placeholder">
+        <i class="bi bi-bar-chart-steps placeholder-icon"></i>
+        <p>Masukkan data dan tekan <strong>Hitung Integral</strong><br>untuk melihat hasil dan grafik.</p>
+      </div>
+
+      <div id="hasilSection" class="d-none">
+
+        <div class="result-highlight blue-hl mb-4">
+          <div class="result-highlight-label">Hasil Integral Pendekatan</div>
+          <div class="result-highlight-val" id="hasilIntegral">—</div>
+          <div class="result-highlight-sub" id="hasilSub">—</div>
+        </div>
+
+        <div class="chart-card mb-4">
+          <div class="chart-card-title"><i class="bi bi-image me-2"></i>Visualisasi Grafik</div>
+          <img id="grafik" src="" alt="Grafik Trapezoida" class="chart-img">
+        </div>
+
+        <div class="steps-card mb-4">
+          <div class="steps-title"><i class="bi bi-list-ol me-2"></i>Langkah Perhitungan</div>
+          <div id="langkahList" class="steps-list"></div>
+        </div>
+
+        <div class="table-card">
+          <div class="table-card-title"><i class="bi bi-table me-2"></i>Tabel Nilai x dan f(x)</div>
+          <div class="table-responsive">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>i</th>
+                  <th>xᵢ</th>
+                  <th>f(xᵢ)</th>
+                  <th>Koefisien</th>
+                  <th>Koef × f(xᵢ)</th>
+                </tr>
+              </thead>
+              <tbody id="tabelBody"></tbody>
+              <tfoot id="tabelFoot"></tfoot>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  function setFungsi(f) {
+    document.getElementById('fungsi').value = f;
+  }
+
+  async function hitungTrapezoid() {
+    const btn = document.getElementById('btnHitung');
+    const errDiv = document.getElementById('errorMsg');
+
+    const payload = {
+      fungsi: document.getElementById('fungsi').value.trim(),
+      batas_bawah: document.getElementById('batas_bawah').value,
+      batas_atas: document.getElementById('batas_atas').value,
+      n_interval: document.getElementById('n_interval').value,
+    };
+
+    if (!payload.fungsi) return tampilError('Fungsi tidak boleh kosong');
+    if (payload.batas_bawah === '' || payload.batas_atas === '')
+      return tampilError('Batas atas dan bawah harus diisi');
+    if (parseFloat(payload.batas_bawah) >= parseFloat(payload.batas_atas))
+      return tampilError('Batas bawah harus lebih kecil dari batas atas');
+    if (parseInt(payload.n_interval) < 1)
+      return tampilError('Jumlah interval minimal 1');
+
+    errDiv.classList.add('d-none');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menghitung...';
+
+    try {
+      const res = await fetch('/api/trapezoid', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (json.status !== 'ok') throw new Error(json.pesan);
+      tampilHasilTrapezoid(json.data, payload.fungsi);
+    } catch (e) {
+      tampilError(e.message || 'Terjadi kesalahan tidak terduga');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-calculator me-2"></i>Hitung Integral';
+    }
+  }
+
+  function tampilHasilTrapezoid(d, fungsi) {
+    document.getElementById('placeholderResult').classList.add('d-none');
+    document.getElementById('hasilSection').classList.remove('d-none');
+
+    document.getElementById('hasilIntegral').textContent = d.integral;
+    document.getElementById('hasilSub').textContent =
+      `∫[${d.batas_bawah}, ${d.batas_atas}] ${fungsi} dx  |  h = ${d.h}  |  n = ${d.n}`;
+
+    document.getElementById('grafik').src = 'data:image/png;base64,' + d.grafik;
+
+    document.getElementById('langkahList').innerHTML = d.langkah.map((l, i) =>
+      `<div class="step-item"><span class="step-num">${i + 1}</span><span class="step-text">${l}</span></div>`
+    ).join('');
+
+    const tbody = document.getElementById('tabelBody');
+    tbody.innerHTML = d.tabel.map(r => `
+    <tr ${r.i === 0 || r.i === d.n ? 'class="row-special"' : ''}>
+      <td>${r.i}</td>
+      <td class="mono">${r.x}</td>
+      <td class="mono">${r.f_x}</td>
+      <td class="text-center"><span class="badge-koef">${r.koef}</span></td>
+      <td class="mono">${r.koef_fx}</td>
+    </tr>
+  `).join('');
+
+    const tfSum = d.tabel.reduce((s, r) => s + r.koef_fx, 0);
+    document.getElementById('tabelFoot').innerHTML = `
+    <tr>
+      <td colspan="4" class="text-end fw-bold" style="color:var(--blue)">Σ (Koef × f(xᵢ))</td>
+      <td class="mono fw-bold" style="color:var(--blue)">${tfSum.toFixed(6)}</td>
+    </tr>
+    <tr>
+      <td colspan="4" class="text-end fw-bold" style="color:var(--amber)">Hasil Integral</td>
+      <td class="mono fw-bold" style="color:var(--amber)">${d.integral}</td>
+    </tr>
+  `;
+
+    document.getElementById('hasilSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function tampilError(msg) {
+    const div = document.getElementById('errorMsg');
+    div.textContent = '⚠ ' + msg;
+    div.classList.remove('d-none');
+  }
+</script>
+{% endblock %}

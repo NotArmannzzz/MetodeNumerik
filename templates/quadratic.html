@@ -1,0 +1,248 @@
+{% extends "base.html" %}
+{% block title %}Interpolasi Kuadratik{% endblock %}
+
+{% block content %}
+<div class="page-container">
+  <div class="page-header">
+    <div class="page-header-icon purple">
+      <i class="bi bi-graph-up-arrow"></i>
+    </div>
+    <div>
+      <h1 class="page-title">Interpolasi Kuadratik</h1>
+      <p class="page-subtitle">Pendekatan Nilai Fungsi dengan Polinomial Orde Dua</p>
+    </div>
+  </div>
+
+  <div class="formula-card purple-card mb-4">
+    <div class="formula-label">Persamaan Interpolasi Kuadratik</div>
+    <div class="formula-display">P(x) = ax² + bx + c</div>
+    <div class="formula-sub">
+      Koefisien a, b, c diperoleh dari penyelesaian sistem persamaan linear 3×3
+      menggunakan 3 titik data (x₀,y₀), (x₁,y₁), (x₂,y₂)
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- INPUT -->
+    <div class="col-lg-4">
+      <div class="card-form">
+        <div class="card-form-header">
+          <i class="bi bi-pencil-square me-2"></i>Input Titik Data
+        </div>
+        <div class="card-form-body">
+
+          <!-- Titik 0 -->
+          <div class="point-group mb-3">
+            <div class="point-label"><span class="point-badge blue">P₀</span> Titik Pertama</div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label-custom">x₀</label>
+                <input type="number" class="form-control-custom" id="x0" value="1" step="any">
+              </div>
+              <div class="col-6">
+                <label class="form-label-custom">y₀</label>
+                <input type="number" class="form-control-custom" id="y0" value="1" step="any">
+              </div>
+            </div>
+          </div>
+
+          <!-- Titik 1 -->
+          <div class="point-group mb-3">
+            <div class="point-label"><span class="point-badge purple">P₁</span> Titik Kedua</div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label-custom">x₁</label>
+                <input type="number" class="form-control-custom" id="x1" value="2" step="any">
+              </div>
+              <div class="col-6">
+                <label class="form-label-custom">y₁</label>
+                <input type="number" class="form-control-custom" id="y1" value="4" step="any">
+              </div>
+            </div>
+          </div>
+
+          <!-- Titik 2 -->
+          <div class="point-group mb-3">
+            <div class="point-label"><span class="point-badge green">P₂</span> Titik Ketiga</div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label class="form-label-custom">x₂</label>
+                <input type="number" class="form-control-custom" id="x2" value="3" step="any">
+              </div>
+              <div class="col-6">
+                <label class="form-label-custom">y₂</label>
+                <input type="number" class="form-control-custom" id="y2" value="9" step="any">
+              </div>
+            </div>
+          </div>
+
+          <hr class="form-divider">
+
+          <div class="mb-3">
+            <label class="form-label-custom">Nilai x yang dicari</label>
+            <input type="number" class="form-control-custom" id="x_cari" placeholder="Mis: 0, 0.5, 1.0, 1.5 ..."
+              value="0" step="0.5" min="0">
+            <div class="form-hint">Nilai x dimulai dari 0 dan harus kelipatan 0.5 (0, 0.5, 1.0, 1.5, ...)</div>
+          </div>
+
+          <!-- Contoh dataset -->
+          <div class="mb-3">
+            <div class="form-label-custom">Contoh Dataset</div>
+            <div class="quick-btns">
+              <button class="quick-btn" onclick="setContoh(1)">y=x²</button>
+              <button class="quick-btn" onclick="setContoh(2)">Parabola</button>
+              <button class="quick-btn" onclick="setContoh(3)">Desimal</button>
+            </div>
+          </div>
+
+          <button class="btn-hitung purple-btn" id="btnHitung" onclick="hitungKuadratik()">
+            <i class="bi bi-calculator me-2"></i>Hitung Interpolasi
+          </button>
+
+          <div id="errorMsg" class="error-msg d-none"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HASIL -->
+    <div class="col-lg-8">
+      <div id="placeholderResult" class="result-placeholder">
+        <i class="bi bi-graph-up-arrow placeholder-icon"></i>
+        <p>Masukkan 3 titik data dan nilai x yang dicari,<br>lalu tekan <strong>Hitung Interpolasi</strong>.</p>
+      </div>
+
+      <div id="hasilSection" class="d-none">
+
+        <div class="result-highlight purple-hl mb-4">
+          <div class="result-highlight-label">Hasil Interpolasi P(x)</div>
+          <div class="result-highlight-val" id="hasilNilai">—</div>
+          <div class="result-highlight-sub" id="hasilPersamaan">—</div>
+        </div>
+
+        <!-- Koefisien -->
+        <div class="row g-3 mb-4">
+          <div class="col-4">
+            <div class="coef-card">
+              <div class="coef-label">Koefisien a</div>
+              <div class="coef-val" id="koefA">—</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="coef-card">
+              <div class="coef-label">Koefisien b</div>
+              <div class="coef-val" id="koefB">—</div>
+            </div>
+          </div>
+          <div class="col-4">
+            <div class="coef-card">
+              <div class="coef-label">Koefisien c</div>
+              <div class="coef-val" id="koefC">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grafik -->
+        <div class="chart-card mb-4">
+          <div class="chart-card-title"><i class="bi bi-image me-2"></i>Grafik Parabola Interpolasi</div>
+          <img id="grafik" src="" alt="Grafik Interpolasi Kuadratik" class="chart-img">
+        </div>
+
+        <!-- Langkah -->
+        <div class="steps-card">
+          <div class="steps-title"><i class="bi bi-list-ol me-2"></i>Langkah Perhitungan Detail</div>
+          <div id="langkahList" class="steps-list"></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  const contoh = {
+    1: { x0: 1, y0: 1, x1: 2, y1: 4, x2: 3, y2: 9, xc: 2.5 },
+    2: { x0: 0, y0: 2, x1: 1, y1: 1, x2: 2, y2: 4, xc: 1.5 },
+    3: { x0: 1.0, y0: 2.5, x1: 2.5, y1: 5.1, x2: 4.0, y2: 9.8, xc: 3.0 },
+  };
+
+  function setContoh(k) {
+    const c = contoh[k];
+    ['x0', 'y0', 'x1', 'y1', 'x2', 'y2'].forEach(id => {
+      document.getElementById(id).value = c[id];
+    });
+    document.getElementById('x_cari').value = c.xc;
+  }
+
+  async function hitungKuadratik() {
+    const btn = document.getElementById('btnHitung');
+    const errDiv = document.getElementById('errorMsg');
+
+    const ids = ['x0', 'y0', 'x1', 'y1', 'x2', 'y2', 'x_cari'];
+    const vals = {};
+    for (const id of ids) {
+      const v = document.getElementById(id).value;
+      if (v === '') return tampilError(`Field ${id} tidak boleh kosong`);
+      vals[id] = parseFloat(v);
+    }
+
+    // Validasi: x_cari harus >= 0
+    if (vals.x_cari < 0)
+      return tampilError('Nilai x yang dicari harus ≥ 0');
+
+    // Validasi: x_cari harus kelipatan 0.5
+    // Kalikan 2 lalu cek apakah hasilnya bilangan bulat (tahan floating-point error)
+    if (!Number.isInteger(Math.round(vals.x_cari * 2 * 1e9) / 1e9))
+      return tampilError('Nilai x yang dicari harus kelipatan 0.5 (contoh: 0, 0.5, 1.0, 1.5, 2.0, ...)');
+
+    if (vals.x0 === vals.x1 || vals.x1 === vals.x2 || vals.x0 === vals.x2)
+      return tampilError('Ketiga nilai x harus berbeda satu sama lain');
+
+    errDiv.classList.add('d-none');
+    btn.disabled = true;
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menghitung...';
+
+    try {
+      const res = await fetch('/api/quadratic', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(vals)
+      });
+      const json = await res.json();
+      if (json.status !== 'ok') throw new Error(json.pesan);
+      tampilHasilKuadratik(json.data);
+    } catch (e) {
+      tampilError(e.message || 'Terjadi kesalahan');
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="bi bi-calculator me-2"></i>Hitung Interpolasi';
+    }
+  }
+
+  function tampilHasilKuadratik(d) {
+    document.getElementById('placeholderResult').classList.add('d-none');
+    document.getElementById('hasilSection').classList.remove('d-none');
+
+    document.getElementById('hasilNilai').textContent = `P(${d.x_cari}) = ${d.hasil}`;
+    document.getElementById('hasilPersamaan').textContent = d.persamaan;
+    document.getElementById('koefA').textContent = d.a;
+    document.getElementById('koefB').textContent = d.b;
+    document.getElementById('koefC').textContent = d.c;
+
+    document.getElementById('grafik').src = 'data:image/png;base64,' + d.grafik;
+
+    document.getElementById('langkahList').innerHTML = d.langkah.map((l, i) =>
+      `<div class="step-item"><span class="step-num">${i + 1}</span><span class="step-text">${l}</span></div>`
+    ).join('');
+
+    document.getElementById('hasilSection').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function tampilError(msg) {
+    const div = document.getElementById('errorMsg');
+    div.textContent = '⚠ ' + msg;
+    div.classList.remove('d-none');
+  }
+</script>
+{% endblock %}

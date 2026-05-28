@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Tentang Aplikasi{% endblock %}
+
+{% block content %}
+<div class="page-container">
+  <div class="about-hero">
+    <div class="about-logo"><i class="bi bi-infinity"></i></div>
+    <h1 class="about-title">NumeriX</h1>
+    <p class="about-version">Versi 1.0.0 &nbsp;·&nbsp; Metode Numerik</p>
+    <p class="about-tagline">
+      Platform pembelajaran metode numerik berbasis web yang interaktif, mudah digunakan,
+      dan dilengkapi visualisasi grafik yang informatif.
+    </p>
+  </div>
+
+  <div class="row g-4 mb-5">
+    <div class="col-md-4">
+      <div class="about-card">
+        <div class="about-card-icon" style="color:#2563eb">
+          <i class="bi bi-bar-chart-steps"></i>
+        </div>
+        <h3>Integrasi Trapezoida</h3>
+        <p>
+          Menghitung integral tentu secara numerik menggunakan metode trapezoida komposit.
+          Menampilkan tabel nilai, langkah perhitungan, dan grafik area trapezoida di bawah kurva.
+        </p>
+        <div class="about-formula">I ≈ (h/2)[f(x₀) + 2Σf(xᵢ) + f(xₙ)]</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="about-card">
+        <div class="about-card-icon" style="color:#7c3aed">
+          <i class="bi bi-graph-up-arrow"></i>
+        </div>
+        <h3>Interpolasi Kuadratik</h3>
+        <p>
+          Mencari persamaan polinomial derajat dua dari tiga titik data yang diketahui.
+          Menampilkan koefisien a, b, c, persamaan parabola, dan nilai interpolasi.
+        </p>
+        <div class="about-formula">P(x) = ax² + bx + c</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="about-card">
+        <div class="about-card-icon" style="color:#059669">
+          <i class="bi bi-activity"></i>
+        </div>
+        <h3>Regresi Linier</h3>
+        <p>
+          Mencari hubungan linear terbaik antara variabel independen dan dependen.
+          Menampilkan persamaan, R², koefisien korelasi, dan prediksi nilai.
+        </p>
+        <div class="about-formula">y = a + bx</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Teknologi -->
+  <div class="tech-section mb-5">
+    <h2 class="section-title-sm mb-4">Teknologi yang Digunakan</h2>
+    <div class="tech-grid">
+      <div class="tech-item">
+        <span class="tech-icon">🐍</span>
+        <span class="tech-name">Python 3</span>
+        <span class="tech-desc">Bahasa pemrograman backend</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-icon">🌶️</span>
+        <span class="tech-name">Flask</span>
+        <span class="tech-desc">Web framework Python</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-icon">📊</span>
+        <span class="tech-name">Matplotlib</span>
+        <span class="tech-desc">Visualisasi grafik</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-icon">🔢</span>
+        <span class="tech-name">NumPy</span>
+        <span class="tech-desc">Komputasi numerik</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-icon">🧮</span>
+        <span class="tech-name">SymPy</span>
+        <span class="tech-desc">Matematika simbolik</span>
+      </div>
+      <div class="tech-item">
+        <span class="tech-icon">🎨</span>
+        <span class="tech-name">Bootstrap 5</span>
+        <span class="tech-desc">Framework CSS responsif</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cara Menjalankan -->
+  <div class="run-section mb-5">
+    <h2 class="section-title-sm mb-4">Cara Menjalankan Aplikasi</h2>
+    <div class="code-block">
+      <div class="code-line"><span class="code-comment"># 1. Clone atau unduh project</span></div>
+      <div class="code-line"><span class="code-cmd">cd</span> numerical_app</div>
+      <div class="code-line mt-2"><span class="code-comment"># 2. Install dependencies</span></div>
+      <div class="code-line"><span class="code-cmd">pip install</span> -r requirements.txt</div>
+      <div class="code-line mt-2"><span class="code-comment"># 3. Jalankan server Flask</span></div>
+      <div class="code-line"><span class="code-cmd">python</span> app.py</div>
+      <div class="code-line mt-2"><span class="code-comment"># 4. Buka browser di:</span></div>
+      <div class="code-line"><span class="code-url">http://localhost:5000</span></div>
+    </div>
+  </div>
+
+  <!-- Struktur Folder -->
+  <div class="folder-section mb-5">
+    <h2 class="section-title-sm mb-4">Struktur Project</h2>
+    <div class="code-block font-mono">
+      <div class="code-line">numerical_app/</div>
+      <div class="code-line">├── app.py &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span
+          class="code-comment"># Entry point Flask</span></div>
+      <div class="code-line">├── requirements.txt &nbsp;&nbsp;&nbsp; <span class="code-comment"># Dependensi
+          Python</span></div>
+      <div class="code-line">├── utils/</div>
+      <div class="code-line">│ &nbsp; ├── trapezoid.py &nbsp;&nbsp; <span class="code-comment"># Logika Integrasi
+          Trapezoida</span></div>
+      <div class="code-line">│ &nbsp; ├── quadratic.py &nbsp;&nbsp; <span class="code-comment"># Logika Interpolasi
+          Kuadratik</span></div>
+      <div class="code-line">│ &nbsp; └── regression.py &nbsp; <span class="code-comment"># Logika Regresi Linier</span>
+      </div>
+      <div class="code-line">├── templates/</div>
+      <div class="code-line">│ &nbsp; ├── base.html &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment"># Template
+          dasar + navbar</span></div>
+      <div class="code-line">│ &nbsp; ├── index.html &nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment"># Halaman
+          utama</span></div>
+      <div class="code-line">│ &nbsp; ├── trapezoid.html &nbsp; <span class="code-comment"># Halaman Trapezoida</span>
+      </div>
+      <div class="code-line">│ &nbsp; ├── quadratic.html &nbsp; <span class="code-comment"># Halaman Interpolasi</span>
+      </div>
+      <div class="code-line">│ &nbsp; ├── regression.html &nbsp; <span class="code-comment"># Halaman Regresi</span>
+      </div>
+      <div class="code-line">│ &nbsp; └── about.html &nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment"># Halaman
+          About</span></div>
+      <div class="code-line">└── static/</div>
+      <div class="code-line"> &nbsp; &nbsp; ├── css/main.css &nbsp;&nbsp; <span class="code-comment"># CSS kustom</span>
+      </div>
+      <div class="code-line"> &nbsp; &nbsp; └── js/main.js &nbsp;&nbsp;&nbsp;&nbsp; <span class="code-comment">#
+          JavaScript kustom</span></div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

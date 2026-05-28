@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block title %}Beranda{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge mb-3">
+      <i class="bi bi-cpu me-2"></i>Aplikasi Pembelajaran
+    </div>
+    <h1 class="hero-title">
+      Metode <span class="text-gradient">Numerik</span><br>Berbasis Web
+    </h1>
+    <p class="hero-sub">
+      Platform interaktif untuk memahami dan menghitung metode numerik
+      dengan visualisasi grafik yang informatif.
+    </p>
+    <div class="hero-actions">
+      <a href="{{ url_for('trapezoid_page') }}" class="btn btn-primary-custom">
+        <i class="bi bi-play-fill me-2"></i>Mulai Hitung
+      </a>
+      <a href="{{ url_for('about') }}" class="btn btn-outline-custom">
+        <i class="bi bi-book me-2"></i>Pelajari Lebih Lanjut
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-graph-anim">
+      <svg viewBox="0 0 300 200" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="gFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2563eb" stop-opacity="0.25" />
+            <stop offset="100%" stop-color="#2563eb" stop-opacity="0" />
+          </linearGradient>
+        </defs>
+        <!-- Grid lines -->
+        <line x1="20" y1="20" x2="20" y2="180" stroke="#d0d7e2" stroke-width="1" />
+        <line x1="20" y1="180" x2="290" y2="180" stroke="#d0d7e2" stroke-width="1" />
+        <line x1="20" y1="140" x2="290" y2="140" stroke="#d0d7e2" stroke-width="0.5" stroke-dasharray="4,4" />
+        <line x1="20" y1="100" x2="290" y2="100" stroke="#d0d7e2" stroke-width="0.5" stroke-dasharray="4,4" />
+        <line x1="20" y1="60" x2="290" y2="60" stroke="#d0d7e2" stroke-width="0.5" stroke-dasharray="4,4" />
+        <!-- Trapezoida bars -->
+        <rect x="30" y="90" width="40" height="90" fill="rgba(37,99,235,0.12)" stroke="#3b82f6" stroke-width="1" />
+        <rect x="80" y="60" width="40" height="120" fill="rgba(37,99,235,0.12)" stroke="#3b82f6" stroke-width="1" />
+        <rect x="130" y="75" width="40" height="105" fill="rgba(37,99,235,0.12)" stroke="#3b82f6" stroke-width="1" />
+        <rect x="180" y="100" width="40" height="80" fill="rgba(37,99,235,0.12)" stroke="#3b82f6" stroke-width="1" />
+        <rect x="230" y="130" width="40" height="50" fill="rgba(37,99,235,0.12)" stroke="#3b82f6" stroke-width="1" />
+        <!-- Curve -->
+        <path d="M30,90 C55,55 70,50 100,60 C130,70 140,75 155,75 C175,75 190,98 200,100 C225,103 250,128 270,130"
+          fill="none" stroke="#d97706" stroke-width="2.5" class="hero-curve" />
+        <!-- Scatter points -->
+        <circle cx="40" cy="155" r="3" fill="#7c3aed" />
+        <circle cx="80" cy="130" r="3" fill="#7c3aed" />
+        <circle cx="120" cy="108" r="3" fill="#7c3aed" />
+        <circle cx="160" cy="88" r="3" fill="#7c3aed" />
+        <circle cx="200" cy="70" r="3" fill="#7c3aed" />
+        <circle cx="240" cy="52" r="3" fill="#7c3aed" />
+        <!-- Regression line -->
+        <line x1="30" y1="162" x2="260" y2="45" stroke="#059669" stroke-width="2" stroke-dasharray="5,3"
+          class="hero-line" />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Stats Strip -->
+<section class="stats-strip">
+  <div class="stat-item">
+    <span class="stat-num">3</span>
+    <span class="stat-label">Metode Numerik</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">∞</span>
+    <span class="stat-label">Fungsi Matematika</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">100%</span>
+    <span class="stat-label">Berbasis Web</span>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <span class="stat-num">0</span>
+    <span class="stat-label">Instalasi Diperlukan</span>
+  </div>
+</section>
+
+<!-- Method Cards -->
+<section class="methods-section">
+  <div class="section-header">
+    <h2>Pilih Metode Numerik</h2>
+    <p>Klik kartu untuk mulai perhitungan</p>
+  </div>
+
+  <div class="method-cards">
+
+    <!-- Trapezoida -->
+    <a href="{{ url_for('trapezoid_page') }}" class="method-card" data-color="blue">
+      <div class="method-card-glow"></div>
+      <div class="method-card-icon">
+        <i class="bi bi-bar-chart-steps"></i>
+      </div>
+      <div class="method-card-number">01</div>
+      <h3 class="method-card-title">Integrasi Trapezoida</h3>
+      <p class="method-card-desc">
+        Pendekatan integral tentu menggunakan trapesium sebagai aproksimasi luas di bawah kurva.
+      </p>
+      <div class="method-card-formula">
+        I ≈ (h/2)[f(x₀) + 2Σf(xᵢ) + f(xₙ)]
+      </div>
+      <div class="method-card-tags">
+        <span class="tag">Integral</span>
+        <span class="tag">Numerik</span>
+        <span class="tag">Visualisasi</span>
+      </div>
+      <div class="method-card-arrow">
+        <i class="bi bi-arrow-right"></i>
+      </div>
+    </a>
+
+    <!-- Interpolasi Kuadratik -->
+    <a href="{{ url_for('quadratic_page') }}" class="method-card" data-color="purple">
+      <div class="method-card-glow"></div>
+      <div class="method-card-icon">
+        <i class="bi bi-graph-up-arrow"></i>
+      </div>
+      <div class="method-card-number">02</div>
+      <h3 class="method-card-title">Interpolasi Kuadratik</h3>
+      <p class="method-card-desc">
+        Perkiraan nilai fungsi di antara titik-titik data menggunakan polinomial orde dua (parabola).
+      </p>
+      <div class="method-card-formula">
+        P(x) = ax² + bx + c
+      </div>
+      <div class="method-card-tags">
+        <span class="tag">Interpolasi</span>
+        <span class="tag">Parabola</span>
+        <span class="tag">3 Titik</span>
+      </div>
+      <div class="method-card-arrow">
+        <i class="bi bi-arrow-right"></i>
+      </div>
+    </a>
+
+    <!-- Regresi Linier -->
+    <a href="{{ url_for('regression_page') }}" class="method-card" data-color="green">
+      <div class="method-card-glow"></div>
+      <div class="method-card-icon">
+        <i class="bi bi-activity"></i>
+      </div>
+      <div class="method-card-number">03</div>
+      <h3 class="method-card-title">Regresi Linier</h3>
+      <p class="method-card-desc">
+        Mencari hubungan linear terbaik antara variabel x dan y dari sekumpulan data.
+      </p>
+      <div class="method-card-formula">
+        y = a + bx , R²
+      </div>
+      <div class="method-card-tags">
+        <span class="tag">Regresi</span>
+        <span class="tag">Statistik</span>
+        <span class="tag">Prediksi</span>
+      </div>
+      <div class="method-card-arrow">
+        <i class="bi bi-arrow-right"></i>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- Quick Guide -->
+<section class="guide-section">
+  <div class="section-header">
+    <h2>Cara Penggunaan</h2>
+    <p>Hanya 3 langkah mudah</p>
+  </div>
+  <div class="guide-steps">
+    <div class="guide-step">
+      <div class="guide-step-num">1</div>
+      <i class="bi bi-ui-checks-grid guide-step-icon"></i>
+      <h4>Pilih Metode</h4>
+      <p>Pilih salah satu metode numerik yang ingin dihitung dari menu.</p>
+    </div>
+    <div class="guide-arrow"><i class="bi bi-chevron-right"></i></div>
+    <div class="guide-step">
+      <div class="guide-step-num">2</div>
+      <i class="bi bi-input-cursor-text guide-step-icon"></i>
+      <h4>Input Data</h4>
+      <p>Masukkan data yang dibutuhkan sesuai dengan formulir yang tersedia.</p>
+    </div>
+    <div class="guide-arrow"><i class="bi bi-chevron-right"></i></div>
+    <div class="guide-step">
+      <div class="guide-step-num">3</div>
+      <i class="bi bi-bar-chart-line guide-step-icon"></i>
+      <h4>Lihat Hasil</h4>
+      <p>Hasil perhitungan dan grafik visualisasi ditampilkan secara otomatis.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

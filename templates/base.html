@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}NumeriX{% endblock %} — Metode Numerik</title>
+
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    rel="stylesheet">
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
+  {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+  <!-- ── TOP NAVBAR ─────────────────────────────────────────── -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top px-3" id="topbar">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('index') }}">
+      <span class="brand-icon"><i class="bi bi-infinity"></i></span>
+      <span class="brand-text">NumeriX</span>
+    </a>
+
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse"
+      aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navCollapse">
+      <ul class="navbar-nav ms-auto align-items-center gap-1">
+        <li class="nav-item">
+          <a class="nav-link nav-pill {% if request.endpoint == 'index' %}active{% endif %}"
+            href="{{ url_for('index') }}">
+            <i class="bi bi-grid-3x3-gap me-1"></i>Beranda
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-pill {% if request.endpoint == 'trapezoid_page' %}active{% endif %}"
+            href="{{ url_for('trapezoid_page') }}">
+            <i class="bi bi-bar-chart-steps me-1"></i>Trapezoida
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-pill {% if request.endpoint == 'quadratic_page' %}active{% endif %}"
+            href="{{ url_for('quadratic_page') }}">
+            <i class="bi bi-graph-up-arrow me-1"></i>Interpolasi
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link nav-pill {% if request.endpoint == 'regression_page' %}active{% endif %}"
+            href="{{ url_for('regression_page') }}">
+            <i class="bi bi-activity me-1"></i>Regresi
+          </a>
+        </li>
+        <li class="nav-item ms-2">
+          <a class="nav-link nav-pill {% if request.endpoint == 'about' %}active{% endif %}"
+            href="{{ url_for('about') }}">
+            <i class="bi bi-info-circle me-1"></i>Tentang
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── SIDEBAR ────────────────────────────────────────────── -->
+  <div class="sidebar d-none d-xl-flex flex-column" id="sidebar">
+    <div class="sidebar-header">
+      <span class="sidebar-label">MENU METODE</span>
+    </div>
+
+    <a href="{{ url_for('trapezoid_page') }}"
+      class="sidebar-item {% if request.endpoint == 'trapezoid_page' %}active{% endif %}">
+      <div class="sidebar-icon" style="background:rgba(37,99,235,.1);color:#2563eb">
+        <i class="bi bi-bar-chart-steps"></i>
+      </div>
+      <div>
+        <div class="sidebar-item-title">Integrasi</div>
+        <div class="sidebar-item-sub">Trapezoida</div>
+      </div>
+    </a>
+
+    <a href="{{ url_for('quadratic_page') }}"
+      class="sidebar-item {% if request.endpoint == 'quadratic_page' %}active{% endif %}">
+      <div class="sidebar-icon" style="background:rgba(124,58,237,.1);color:#7c3aed">
+        <i class="bi bi-graph-up-arrow"></i>
+      </div>
+      <div>
+        <div class="sidebar-item-title">Interpolasi</div>
+        <div class="sidebar-item-sub">Kuadratik</div>
+      </div>
+    </a>
+
+    <a href="{{ url_for('regression_page') }}"
+      class="sidebar-item {% if request.endpoint == 'regression_page' %}active{% endif %}">
+      <div class="sidebar-icon" style="background:rgba(5,150,105,.1);color:#059669">
+        <i class="bi bi-activity"></i>
+      </div>
+      <div>
+        <div class="sidebar-item-title">Regresi</div>
+        <div class="sidebar-item-sub">Linier</div>
+      </div>
+    </a>
+
+    <div class="sidebar-divider"></div>
+
+    <a href="{{ url_for('about') }}" class="sidebar-item {% if request.endpoint == 'about' %}active{% endif %}">
+      <div class="sidebar-icon" style="background:rgba(217,119,6,.1);color:#d97706">
+        <i class="bi bi-info-circle"></i>
+      </div>
+      <div>
+        <div class="sidebar-item-title">Tentang</div>
+        <div class="sidebar-item-sub">Aplikasi</div>
+      </div>
+    </a>
+
+    <div class="sidebar-footer mt-auto">
+      <div class="sidebar-label">v1.0.0 · Metode Numerik</div>
+    </div>
+  </div>
+
+  <!-- ── MAIN CONTENT ───────────────────────────────────────── -->
+  <main class="main-content">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- KaTeX -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <!-- Custom JS -->
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+
+</html>
